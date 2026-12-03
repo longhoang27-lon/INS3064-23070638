@@ -1,16 +1,39 @@
-# INS3064 - Homework 04
-- **Database Code**: `university_db.sql`
-- **Demo Video**: [Xem video demo trên YouTube](https://www.youtube.com/watch?v=3P-rrDLYR-Y)
-# INS3064 - Homework 05
-- **SQL Queries**: [`university_queries.sql`](university_queries.sql)
-- **Demo Video**: [Xem video demo trên YouTube](https://www.youtube.com/watch?v=n0-LjZMq82M)
-# INS3064 - Homework 06
-- **ERD**: [`bookstore_erd.md`](bookstore_erd.md)
-- **Database Code**: [`bookstore_db.sql`](bookstore_db.sql)
-- **Demo Video**: [Xem video demo trên YouTube](https://www.youtube.com/watch?v=RF5PBvLm4oE)
-# INS3064 - Homework 07
-- **SQL Queries**: [`bookstore_queries.sql`](bookstore_queries.sql)
-- **Demo Video**: [Xem video demo trên YouTube](https://www.youtube.com/watch?v=Y41j-3gxeI8)
-# INS3064 - Homework 09
-- **Calculator**: [`homework09/calculator.php`](homework09/calculator.php)
-- **Demo Video**: [Xem video demo trên YouTube](https://www.youtube.com/watch?v=xbQuouL-LZU)
+# INS3064 — Pham Hoang Long (23070638)
+
+- Class: INS306404
+- GitHub: https://github.com/longhoang27-lon/23070638-INS306404-PhamHoangLong
+- YouTube playlist: TODO (add the playlist URL)
+- Previous repository name: 23070638-INS306404-PhamHoangLong
+
+Course: INS3064 — Multimedia Design and Web Development (VNU International School).
+Every assignment folder has its own `README.md` with the task, files, how to run it and the demo video.
+
+## How to run
+
+1. Put this repository in the XAMPP web root (`htdocs`) and start **Apache** and **MySQL** in XAMPP.
+2. PHP pages: open `http://localhost/INS306404/week-NN/exercise/...` or `.../week-NN/homework/...`.
+3. SQL files (Weeks 4–7): import them in phpMyAdmin (SQL tab or Import). Each file runs from top to bottom.
+
+## Submissions
+
+| Week | Assignment | Code | Video |
+|---|---|---|---|
+| 01 | Exercise 01 — Introduction to PHP | [week-01/exercise](week-01/exercise) | TODO |
+| 01 | Homework 01 — Personal Portfolio | [week-01/homework](week-01/homework) | TODO |
+| 02 | Exercise 02 — Programming with PHP | [week-02/exercise](week-02/exercise) | TODO |
+| 02 | Homework 02 — Grade Calculator | [week-02/homework](week-02/homework) | TODO |
+| 03 | Exercise 03 — Dynamic Websites and Forms | [week-03/exercise](week-03/exercise) | TODO |
+| 03 | Homework 03 — Registration and Survey | [week-03/homework](week-03/homework) | TODO |
+| 04 | Exercise 04 — Introduction to MySQL | [week-04/exercise](week-04/exercise) | TODO |
+| 04 | Homework 04 — University Database | [week-04/homework](week-04/homework) | [Homework 04 demo](https://www.youtube.com/watch?v=3P-rrDLYR-Y) |
+| 05 | Exercise 05 — Introduction to SQL | [week-05/exercise](week-05/exercise) | TODO |
+| 05 | Homework 05 — University Queries | [week-05/homework](week-05/homework) | [Homework 05 demo](https://www.youtube.com/watch?v=n0-LjZMq82M) |
+| 06 | Exercise 06 — Database Design | [week-06/exercise](week-06/exercise) | TODO |
+| 06 | Homework 06 — Bookstore ERD and Schema | [week-06/homework](week-06/homework) | [Homework 06 demo](https://www.youtube.com/watch?v=RF5PBvLm4oE) |
+| 07 | Exercise 07 — Advanced SQL | [week-07/exercise](week-07/exercise) | TODO |
+| 07 | Homework 07 — Bookstore Queries | [week-07/homework](week-07/homework) | [Homework 07 demo](https://www.youtube.com/watch?v=Y41j-3gxeI8) |
+| 08 | Review and Midterm (no homework) | [week-08](week-08) | — |
+| 09 | Exercise 09 — Error Handling and Debugging | [week-09/exercise](week-09/exercise) | TODO |
+| 09 | Homework 09 — Robust Calculator | [week-09/homework](week-09/homework) | [Homework 09 demo](https://www.youtube.com/watch?v=xbQuouL-LZU) |
+| 10 | Exercise 10 — PHP with MySQL | [week-10/exercise](week-10/exercise) | TODO |
+| 10 | Homework 10 — Contact Manager | [week-10/homework](week-10/homework) | TODO |

@@ -57,7 +57,7 @@ $levelWidth = [
 ];
 
 // ---- Hobbies ----
-$hobbies = ["Listening to music", "Playing football"];
+$hobbies = ["Listening to music", "Playing football", "Running"];
 
 // ---- Last updated timestamp ----
 $lastUpdated = date('d M Y, H:i');

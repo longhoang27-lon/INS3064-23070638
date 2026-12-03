@@ -11,7 +11,7 @@
 $name    = "Pham Hoang Long";
 $age     = 21;
 $major   = "Multimedia Design and Web Development (INS3064)";
-$hobbies = ["Listening to music", "Playing football"];
+$hobbies = ["Listening to music", "Playing football", "Running"];
 
 // Set the timezone so date() shows Vietnam time
 date_default_timezone_set('Asia/Ho_Chi_Minh');

@@ -5,7 +5,6 @@
 -- Assignment: Homework 07 - bookstore_queries.sql
 -- Date      : 2026-10-24
 -- Database  : bookstore_db (run Homework 06 bookstore_db.sql first)
--- (Chạy bookstore_db.sql của Homework 06 trước khi chạy file này)
 -- ============================================================================
 
 USE bookstore_db;
@@ -14,7 +13,6 @@ USE bookstore_db;
 -- Query 1: Books with Authors (JOIN)
 -- List every book with its author: title, ISBN, author name.
 -- books -> book_authors -> authors. A book with 2 authors appears twice.
--- (Mỗi sách kèm tác giả; sách có 2 tác giả sẽ hiện 2 dòng.)
 -- ----------------------------------------------------------------------------
 SELECT b.title AS book_title, b.isbn, a.full_name AS author_name
 FROM books b
@@ -42,7 +40,6 @@ ORDER BY b.title, a.full_name;
 -- Query 2: Order Details (JOIN)
 -- All orders with customer name, order date, book title, quantity and
 -- line total (quantity x unit_price), newest orders first.
--- (Chi tiết đơn hàng, đơn mới nhất lên đầu; line_total = số lượng x đơn giá.)
 -- ----------------------------------------------------------------------------
 SELECT o.id AS order_id, c.full_name AS customer_name, o.order_date, o.status,
        b.title AS book_title, oi.quantity, oi.unit_price,
@@ -77,7 +74,6 @@ ORDER BY o.order_date DESC, b.title;
 -- Query 3: Books with Publisher and Categories (multi-table JOIN, 4 tables)
 -- Each book with its publisher and ALL its categories in one row.
 -- GROUP_CONCAT joins the category names into one text, e.g. 'A, B'.
--- (Mỗi sách 1 dòng, các thể loại được gộp bằng GROUP_CONCAT.)
 -- ----------------------------------------------------------------------------
 SELECT b.title AS book_title, p.name AS publisher_name,
        GROUP_CONCAT(cat.name ORDER BY cat.name SEPARATOR ', ') AS category_names
@@ -108,8 +104,6 @@ ORDER BY b.title;
 -- Total quantity sold and total revenue per book, highest revenue first.
 -- Cancelled orders are not counted. The status filter is in the ON clause,
 -- not in WHERE, so a book with no valid sales would still appear with 0.
--- (Không tính đơn bị hủy. Điều kiện đặt trong ON chứ không đặt trong WHERE,
---  để LEFT JOIN không bị biến thành INNER JOIN.)
 -- ----------------------------------------------------------------------------
 SELECT b.title AS book_title,
        SUM(CASE WHEN o.id IS NOT NULL THEN oi.quantity ELSE 0 END) AS total_quantity_sold,
@@ -143,8 +137,6 @@ ORDER BY total_revenue DESC, b.title;
 -- LEFT JOIN keeps customers with zero orders (they would show 0 / 0.00).
 -- COUNT(o.id) instead of COUNT(*) so a customer with no orders counts as 0.
 -- total_spent ignores cancelled orders.
--- (LEFT JOIN giữ cả khách chưa có đơn; COUNT(o.id) để khách không có đơn ra 0;
---  total_spent không cộng đơn bị hủy.)
 -- ----------------------------------------------------------------------------
 SELECT c.full_name AS customer_name, c.email,
        COUNT(o.id) AS order_count,
@@ -170,7 +162,6 @@ ORDER BY total_spent DESC;
 -- Query 6: Books Above Average Price (subquery in WHERE)
 -- Books whose price is higher than the average price of all books.
 -- The inner query computes AVG(price) first, the outer query compares.
--- (Câu con tính giá trung bình trước, câu ngoài so sánh với giá trị đó.)
 -- ----------------------------------------------------------------------------
 SELECT b.title AS book_title, b.price
 FROM books b
@@ -192,7 +183,6 @@ ORDER BY b.price DESC;
 -- Author(s) with the highest total quantity sold (cancelled orders excluded).
 -- No LIMIT 1: HAVING compares each author's total with the MAX total from a
 -- derived table, so if two authors tie, both are returned.
--- (Không dùng LIMIT để nếu 2 tác giả bằng điểm thì cả hai đều hiện.)
 -- ----------------------------------------------------------------------------
 SELECT a.full_name AS author_name, SUM(oi.quantity) AS total_quantity_sold
 FROM authors a
@@ -226,7 +216,6 @@ HAVING SUM(oi.quantity) = (
 -- Customers with more than 2 reviews, counting only reviews rated 3 or higher.
 -- WHERE filters review ROWS (rating >= 3) before grouping;
 -- HAVING filters customer GROUPS (count > 2) after grouping.
--- (WHERE lọc từng review trước khi gom nhóm, HAVING lọc nhóm sau khi gom.)
 -- ----------------------------------------------------------------------------
 SELECT c.full_name AS customer_name, COUNT(r.id) AS review_count
 FROM customers c
@@ -251,7 +240,6 @@ ORDER BY review_count DESC;
 -- Sales and reviews are aggregated in two separate derived tables BEFORE joining,
 -- otherwise joining order_items and reviews together would multiply rows
 -- and inflate the totals. No sales -> 0, no reviews -> avg_rating NULL, count 0.
--- (Tính doanh số và review ở 2 bảng con riêng rồi mới JOIN, tránh nhân dòng.)
 -- ----------------------------------------------------------------------------
 CREATE OR REPLACE VIEW v_book_sales_summary AS
 SELECT b.title AS book_title, b.isbn, p.name AS publisher_name,
@@ -302,7 +290,6 @@ ORDER BY total_revenue DESC;
 -- Cancelled orders excluded. COUNT(DISTINCT o.id) because the JOIN repeats
 -- an order once per order line.
 -- Note: sample orders are in 2026, so run this in 2026 to see the numbers.
--- (Bảng 12 tháng tạo bằng UNION ALL rồi LEFT JOIN để tháng không có đơn vẫn hiện 0.)
 -- ----------------------------------------------------------------------------
 SELECT m.month_number,
        MONTHNAME(STR_TO_DATE(CONCAT(YEAR(CURDATE()), '-', m.month_number, '-01'), '%Y-%c-%d')) AS month_name,

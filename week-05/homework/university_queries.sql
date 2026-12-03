@@ -5,15 +5,13 @@
 -- Date:       2026-10-07
 -- =====================================================================
 
--- Chọn database của Homework 4 / Target the Homework 4 database
+-- Target the Homework 4 database
 USE university_db;
 
 /*
  * Query 1: List all semesters
  * Description: Retrieve every column and every row from the semesters table.
- *              Lấy toàn bộ cột và toàn bộ dòng của bảng semesters.
  * Expected Output: All 5 semesters with their start and end dates.
- *                  5 học kỳ kèm ngày bắt đầu và kết thúc.
  */
 SELECT * FROM semesters;
 
@@ -33,9 +31,7 @@ SELECT * FROM semesters;
 /*
  * Query 2: Students with GPA above 3.5
  * Description: Filter students with a comparison operator (gpa > 3.5); the column full_name is renamed with AS.
- *              Lọc sinh viên bằng toán tử so sánh (gpa > 3.5); đổi tên cột full_name bằng AS.
  * Expected Output: 2 students: 230001 and 230004.
- *                  2 sinh viên: 230001 và 230004.
  */
 SELECT student_code, full_name AS student_name, gpa
 FROM students
@@ -54,9 +50,7 @@ WHERE gpa > 3.5;
 /*
  * Query 3: Courses with 3+ credits in the IT or Electronics department
  * Description: Combine conditions: credits >= 3 AND the department is 1 (IT) OR 4 (ET). The parentheses make OR run first.
- *              Kết hợp điều kiện: tín chỉ >= 3 VÀ khoa là 1 (IT) HOẶC 4 (ET). Dấu ngoặc để OR được tính trước.
  * Expected Output: 2 courses: INS3064 and ET301.
- *                  2 môn học: INS3064 và ET301.
  */
 SELECT course_code, course_name, credits
 FROM courses
@@ -76,9 +70,7 @@ WHERE credits >= 3
 /*
  * Query 4: Students ranked by GPA
  * Description: Sort students by GPA from high to low; ties would be broken by name A to Z.
- *              Sắp xếp sinh viên theo GPA từ cao xuống thấp; nếu bằng nhau thì xếp theo tên A đến Z.
  * Expected Output: All 5 students, highest GPA first.
- *                  Cả 5 sinh viên, GPA cao nhất đứng đầu.
  */
 SELECT student_code, full_name, gpa
 FROM students
@@ -100,9 +92,7 @@ ORDER BY gpa DESC, full_name ASC;
 /*
  * Query 5: Top 3 highest-graded enrollments
  * Description: Sort enrollments by grade descending, then keep only the first 3 rows with LIMIT.
- *              Sắp xếp đăng ký học phần theo điểm giảm dần, rồi chỉ giữ 3 dòng đầu bằng LIMIT.
  * Expected Output: 3 rows with grades 9.10, 9.00 and 8.90.
- *                  3 dòng với điểm 9.10, 9.00 và 8.90.
  */
 SELECT student_id, course_id, grade AS final_grade
 FROM enrollments
@@ -123,9 +113,7 @@ LIMIT 3;
 /*
  * Query 6: Instructors whose name contains 'Thị'
  * Description: Search text with a LIKE pattern; % on both sides matches 'Thị' anywhere in the name.
- *              Tìm chuỗi bằng LIKE; dấu % ở hai đầu giúp khớp 'Thị' ở bất kỳ vị trí nào trong tên.
  * Expected Output: 2 instructors: GV002 and GV005.
- *                  2 giảng viên: GV002 và GV005.
  */
 SELECT instructor_code, full_name, email
 FROM instructors
@@ -144,9 +132,7 @@ WHERE full_name LIKE '%Thị%';
 /*
  * Query 7: Total number of courses and total credits
  * Description: Use aggregate functions COUNT and SUM to collapse the courses table into a single summary row.
- *              Dùng hàm tổng hợp COUNT và SUM để gộp bảng courses thành một dòng thống kê.
  * Expected Output: One row: 5 courses, 15 credits in total (3+3+2+3+4).
- *                  Một dòng: 5 môn học, tổng 15 tín chỉ (3+3+2+3+4).
  */
 SELECT COUNT(*) AS total_courses, SUM(credits) AS total_credits
 FROM courses;
@@ -163,9 +149,7 @@ FROM courses;
 /*
  * Query 8: Courses with an average grade of at least 8.0
  * Description: Group enrollments by course, then HAVING keeps only the groups whose average grade is >= 8.0.
- *              Gom đăng ký theo môn học, rồi HAVING chỉ giữ các nhóm có điểm trung bình >= 8.0.
  * Expected Output: 3 groups: course 1 (8.75), course 4 (8.35), course 2 (8.10).
- *                  3 nhóm: môn 1 (8.75), môn 4 (8.35), môn 2 (8.10).
  */
 SELECT course_id,
        COUNT(*) AS enrollment_count,
@@ -189,9 +173,7 @@ ORDER BY avg_grade DESC;
 /*
  * Query 9: Courses with their instructor names
  * Description: JOIN courses with instructors through the foreign key instructor_id to show each course next to its instructor.
- *              JOIN bảng courses với instructors qua khóa ngoại instructor_id để hiện mỗi môn cùng giảng viên.
  * Expected Output: 5 rows, sorted by course code.
- *                  5 dòng, sắp xếp theo mã môn.
  */
 SELECT c.course_code,
        c.course_name AS course_title,
@@ -216,9 +198,7 @@ ORDER BY c.course_code;
 /*
  * Query 10: Full enrollment report (4-table JOIN)
  * Description: JOIN enrollments with students, courses and semesters to turn the id numbers into readable names.
- *              JOIN enrollments với students, courses và semesters để đổi các số id thành tên dễ đọc.
  * Expected Output: 10 rows: student, course, semester and grade for every enrollment.
- *                  10 dòng: sinh viên, môn học, học kỳ và điểm của mỗi lượt đăng ký.
  */
 SELECT s.student_code,
        s.full_name AS student_name,

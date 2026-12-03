@@ -3,12 +3,12 @@
 **Course:** INS3064 - Homework 06 · **Student:** Pham Hoang Long (23070638)
 **Database:** `bookstore_db` (MySQL/MariaDB, InnoDB, utf8mb4)
 
-Legend / Ký hiệu: **PK** = Primary Key · **FK** = Foreign Key · **UQ** = Unique ·
-`1` = one (một) · `N` / `M` = many (nhiều)
+Legend: **PK** = Primary Key · **FK** = Foreign Key · **UQ** = Unique ·
+`1` = one · `N` / `M` = many
 
 ---
 
-## 1. Overview diagram (Sơ đồ tổng quan)
+## 1. Overview diagram
 
 ```text
                                  +----------------------+
@@ -75,9 +75,9 @@ Legend / Ký hiệu: **PK** = Primary Key · **FK** = Foreign Key · **UQ** = Un
 
 ---
 
-## 2. Relationships and cardinality (Quan hệ và bản số)
+## 2. Relationships and cardinality
 
-| # | Relationship | Type | How it is implemented (Cách cài đặt) | ON DELETE |
+| # | Relationship | Type | How it is implemented | ON DELETE |
 |---|---|---|---|---|
 | 1 | publishers → books | 1:N | `books.publisher_id` FK (NOT NULL) | RESTRICT |
 | 2 | books ↔ authors | M:N | junction `book_authors (book_id, author_id)` | CASCADE |
@@ -88,13 +88,12 @@ Legend / Ký hiệu: **PK** = Primary Key · **FK** = Foreign Key · **UQ** = Un
 | 7 | customers → reviews | 1:N | `reviews.customer_id` FK | CASCADE |
 | 8 | books → reviews | 1:N | `reviews.book_id` FK | CASCADE |
 
-Rule used (Quy tắc): in a 1:N relationship the FK is on the **N side**; an M:N
+Rule used: in a 1:N relationship the FK is on the **N side**; an M:N
 relationship is split into two 1:N relationships by a **junction table**.
-(Quan hệ 1:N thì FK đặt ở phía N; quan hệ M:N tách thành hai quan hệ 1:N qua bảng trung gian.)
 
 ---
 
-## 3. Entities and attributes (Thực thể và thuộc tính)
+## 3. Entities and attributes
 
 ### authors
 | Column | Type | Key / Constraint |
@@ -139,13 +138,13 @@ relationship is split into two 1:N relationships by a **junction table**.
 | description | TEXT | |
 | created_at | DATETIME | DEFAULT CURRENT_TIMESTAMP |
 
-### book_authors (junction / bảng trung gian)
+### book_authors (junction table)
 | Column | Type | Key / Constraint |
 |---|---|---|
 | book_id | INT | **PK** (composite), **FK** → books.id (CASCADE) |
 | author_id | INT | **PK** (composite), **FK** → authors.id (CASCADE) |
 
-### book_categories (junction / bảng trung gian)
+### book_categories (junction table)
 | Column | Type | Key / Constraint |
 |---|---|---|
 | book_id | INT | **PK** (composite), **FK** → books.id (CASCADE) |
@@ -196,13 +195,9 @@ relationship is split into two 1:N relationships by a **junction table**.
 
 ---
 
-## 4. 3NF example (Ví dụ 3NF)
+## 4. 3NF example
 
 If `books` also stored `publisher_name`, we would have
 `books.id → publisher_id → publisher_name` (a transitive dependency). Renaming a
 publisher would then mean updating every one of its books. Keeping only
 `publisher_id` in `books` and the name in `publishers` removes that problem.
-
-(Nếu `books` lưu thêm `publisher_name` thì có phụ thuộc bắc cầu
-`books.id → publisher_id → publisher_name`. Đổi tên NXB sẽ phải sửa mọi sách của NXB đó.
-Chỉ giữ `publisher_id` trong `books` thì hết vấn đề này.)

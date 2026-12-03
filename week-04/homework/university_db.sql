@@ -1,6 +1,8 @@
 -- =====================================================================
--- Author: Pham Hoang Long
+-- Author:     Pham Hoang Long
+-- Student ID: 23070638
 -- Assignment: INS3064 - Homework 04 (University Course Registration System)
+-- Date:       2026-10-04
 -- =====================================================================
 
 DROP DATABASE IF EXISTS university_db;
@@ -8,65 +10,65 @@ DROP DATABASE IF EXISTS university_db;
 CREATE DATABASE university_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE university_db;
 
--- 1. Bảng Khoa (departments)
+-- 1. Departments table
 CREATE TABLE departments (
     id          INT AUTO_INCREMENT PRIMARY KEY,
-    name        VARCHAR(100) NOT NULL UNIQUE COMMENT 'Tên khoa',
-    code        VARCHAR(10)  NOT NULL UNIQUE COMMENT 'Mã khoa',
+    name        VARCHAR(100) NOT NULL UNIQUE COMMENT 'Department name',
+    code        VARCHAR(10)  NOT NULL UNIQUE COMMENT 'Department code',
     created_at  DATETIME DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
--- 2. Bảng Giảng viên (instructors)
+-- 2. Instructors table
 CREATE TABLE instructors (
     id              INT AUTO_INCREMENT PRIMARY KEY,
-    instructor_code VARCHAR(20) NOT NULL UNIQUE COMMENT 'Mã giảng viên',
-    full_name       VARCHAR(100) NOT NULL COMMENT 'Họ tên giảng viên',
-    email           VARCHAR(100) NOT NULL UNIQUE COMMENT 'Email liên hệ',
-    department_id   INT NOT NULL COMMENT 'Thuộc khoa nào',
+    instructor_code VARCHAR(20) NOT NULL UNIQUE COMMENT 'Instructor code',
+    full_name       VARCHAR(100) NOT NULL COMMENT 'Instructor full name',
+    email           VARCHAR(100) NOT NULL UNIQUE COMMENT 'Contact email',
+    department_id   INT NOT NULL COMMENT 'Department the instructor belongs to',
     created_at      DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (department_id) REFERENCES departments(id) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB;
 
--- 3. Bảng Sinh viên (students)
+-- 3. Students table
 CREATE TABLE students (
     id            INT AUTO_INCREMENT PRIMARY KEY,
-    student_code  VARCHAR(20) NOT NULL UNIQUE COMMENT 'Mã sinh viên',
-    full_name     VARCHAR(100) NOT NULL COMMENT 'Họ tên sinh viên',
-    email         VARCHAR(100) NOT NULL UNIQUE COMMENT 'Email sinh viên',
-    gender        ENUM('Male', 'Female', 'Other') DEFAULT 'Male' COMMENT 'Giới tính',
-    department_id INT NOT NULL COMMENT 'Chuyên ngành (thuộc khoa nào)',
-    gpa           DECIMAL(3,2) COMMENT 'Điểm trung bình tích lũy' CHECK (gpa >= 0.00 AND gpa <= 4.00),
+    student_code  VARCHAR(20) NOT NULL UNIQUE COMMENT 'Student code',
+    full_name     VARCHAR(100) NOT NULL COMMENT 'Student full name',
+    email         VARCHAR(100) NOT NULL UNIQUE COMMENT 'Student email',
+    gender        ENUM('Male', 'Female', 'Other') DEFAULT 'Male' COMMENT 'Gender',
+    department_id INT NOT NULL COMMENT 'Major (department the student belongs to)',
+    gpa           DECIMAL(3,2) COMMENT 'Cumulative GPA' CHECK (gpa >= 0.00 AND gpa <= 4.00),
     created_at    DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (department_id) REFERENCES departments(id) ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB;
 
--- 4. Bảng Học phần/Môn học (courses)
+-- 4. Courses table
 CREATE TABLE courses (
     id            INT AUTO_INCREMENT PRIMARY KEY,
-    course_code   VARCHAR(20) NOT NULL UNIQUE COMMENT 'Mã môn học',
-    course_name   VARCHAR(150) NOT NULL COMMENT 'Tên môn học',
-    credits       INT NOT NULL COMMENT 'Số tín chỉ' CHECK (credits > 0),
-    department_id INT NOT NULL COMMENT 'Khoa quản lý môn học',
-    instructor_id INT NOT NULL COMMENT 'Giảng viên phụ trách mặc định',
+    course_code   VARCHAR(20) NOT NULL UNIQUE COMMENT 'Course code',
+    course_name   VARCHAR(150) NOT NULL COMMENT 'Course name',
+    credits       INT NOT NULL COMMENT 'Number of credits' CHECK (credits > 0),
+    department_id INT NOT NULL COMMENT 'Department that manages the course',
+    instructor_id INT NOT NULL COMMENT 'Default instructor in charge',
     FOREIGN KEY (department_id) REFERENCES departments(id) ON DELETE CASCADE ON UPDATE CASCADE,
     FOREIGN KEY (instructor_id) REFERENCES instructors(id) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB;
 
--- 5. Bảng Học kỳ (semesters)
+-- 5. Semesters table
 CREATE TABLE semesters (
     id            INT AUTO_INCREMENT PRIMARY KEY,
-    semester_name VARCHAR(50) NOT NULL UNIQUE COMMENT 'Tên học kỳ',
-    start_date    DATE NOT NULL COMMENT 'Ngày bắt đầu học kỳ',
-    end_date      DATE NOT NULL COMMENT 'Ngày kết thúc học kỳ'
+    semester_name VARCHAR(50) NOT NULL UNIQUE COMMENT 'Semester name',
+    start_date    DATE NOT NULL COMMENT 'Semester start date',
+    end_date      DATE NOT NULL COMMENT 'Semester end date'
 ) ENGINE=InnoDB;
 
--- 6. Bảng Đăng ký học phần (enrollments)
+-- 6. Enrollments table (links students, courses and semesters)
 CREATE TABLE enrollments (
     id            INT AUTO_INCREMENT PRIMARY KEY,
-    student_id    INT NOT NULL COMMENT 'Sinh viên đăng ký',
-    course_id     INT NOT NULL COMMENT 'Môn học đăng ký',
-    semester_id   INT NOT NULL COMMENT 'Đăng ký trong học kỳ nào',
-    grade         DECIMAL(4,2) COMMENT 'Điểm tổng kết' CHECK (grade >= 0.00 AND grade <= 10.00),
+    student_id    INT NOT NULL COMMENT 'Enrolled student',
+    course_id     INT NOT NULL COMMENT 'Enrolled course',
+    semester_id   INT NOT NULL COMMENT 'Semester of the enrollment',
+    grade         DECIMAL(4,2) COMMENT 'Final grade (0-10)' CHECK (grade >= 0.00 AND grade <= 10.00),
     enrolled_at   DATETIME DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT `unique_enrollment` UNIQUE (`student_id`, `course_id`, `semester_id`),
     FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -75,7 +77,7 @@ CREATE TABLE enrollments (
 ) ENGINE=InnoDB;
 
 -- =====================================================================
--- CHÈN DỮ LIỆU MẪU (SAMPLE DATA)
+-- SAMPLE DATA
 -- =====================================================================
 
 INSERT INTO departments (name, code) VALUES

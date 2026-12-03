@@ -1,0 +1,26 @@
+/*
+ * Name:       Pham Hoang Long
+ * Student ID: 23070638
+ * Task:       Week 03 - Homework 03: shared style for register / survey / summary
+ */
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", Arial, sans-serif; background: #eef2f7; color: #343a40; margin: 0; padding: 40px 16px; }
+.card { max-width: 520px; margin: 0 auto; background: #fff; border-radius: 10px; padding: 26px 30px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08); }
+h1 { margin-top: 0; color: #1864ab; }
+.steps { font-size: 0.85em; color: #868e96; margin-bottom: 16px; }
+.steps .active { color: #1864ab; font-weight: bold; }
+.field { margin-bottom: 14px; }
+label.title { display: block; font-weight: bold; margin-bottom: 4px; }
+input[type=text], input[type=email], input[type=password], input[type=number], select {
+    width: 100%; padding: 9px; border: 1px solid #ced4da; border-radius: 5px; font-size: 1em;
+}
+.invalid { border-color: #e03131 !important; }
+.error { color: #e03131; font-size: 0.85em; margin-top: 3px; }
+.options label { margin-right: 14px; display: inline-block; }
+.options.column label { display: block; margin: 4px 0; }
+.btn { display: inline-block; padding: 10px 22px; background: #1c7ed6; color: #fff; border: 0; border-radius: 5px; cursor: pointer; text-decoration: none; font-size: 1em; }
+.btn.grey { background: #868e96; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e9ecef; vertical-align: top; }
+th { width: 40%; color: #495057; }
+.thanks { background: #d3f9d8; border-left: 5px solid #2f9e44; padding: 12px 16px; border-radius: 4px; }

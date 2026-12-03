@@ -41,7 +41,8 @@
      amount the customer was charged for the order.
    ============================================================================ */
 
-CREATE DATABASE IF NOT EXISTS bookstore_db
+DROP DATABASE IF EXISTS bookstore_db;
+CREATE DATABASE bookstore_db
     CHARACTER SET utf8mb4
     COLLATE utf8mb4_unicode_ci;
 USE bookstore_db;

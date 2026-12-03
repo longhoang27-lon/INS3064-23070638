@@ -1,0 +1,3 @@
+# Name: Pham Hoang Long | Student ID: 23070638
+# Block web access to the log files in this folder (Apache 2.4)
+Require all denied

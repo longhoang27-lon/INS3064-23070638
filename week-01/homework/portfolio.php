@@ -30,12 +30,12 @@ $initials = substr($firstName, 0, 1) . substr($lastName, 0, 1);
 $education = [
     [
         "school" => "VNU International School - Vietnam National University, Hanoi",
-        "degree" => "Bachelor's programme (Information Technology field)",
+        "degree" => "Bachelor of Management Information Systems (MIS)",
         "years"  => "2023 - present",
     ],
     [
         "school" => "M.V. Lomonosov High School, Hanoi",
-        "degree" => "High school diploma - Natural Sciences track",
+        "degree" => "High school diploma",
         "years"  => "2020 - 2023",
     ],
 ];

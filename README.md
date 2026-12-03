@@ -2,7 +2,7 @@
 
 - Class: INS306404
 - GitHub: https://github.com/longhoang27-lon/INS3064-23070638
-- YouTube playlist: TODO (add the playlist URL)
+- YouTube playlist: https://www.youtube.com/playlist?list=PLIc-SVPWow-0
 - Previous repository name: 23070638-INS306404-PhamHoangLong
 
 Course: INS3064 — Multimedia Design and Web Development (VNU International School).

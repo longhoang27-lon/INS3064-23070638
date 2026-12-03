@@ -34,7 +34,7 @@ $education = [
         "years"  => "2023 - present",
     ],
     [
-        "school" => "Upper secondary school",
+        "school" => "M.V. Lomonosov High School, Hanoi",
         "degree" => "High school diploma - Natural Sciences track",
         "years"  => "2020 - 2023",
     ],
@@ -57,7 +57,7 @@ $levelWidth = [
 ];
 
 // ---- Hobbies ----
-$hobbies = ["Playing football", "Football video games", "Learning English for IELTS", "Editing short videos"];
+$hobbies = ["Listening to music", "Playing football"];
 
 // ---- Last updated timestamp ----
 $lastUpdated = date('d M Y, H:i');

@@ -15,7 +15,7 @@ Build a one-page portfolio (`portfolio.php`) where all personal data is stored i
 ## What I built
 - Header with a profile photo placeholder (my initials in a circle), name and student ID.
 - About Me bio built with string interpolation; full name built with concatenation.
-- Education (2 entries) from an array of associative arrays, Skills (5) with a level and a progress bar, Hobbies (4) as tags.
+- Education (2 entries) from an array of associative arrays, Skills (5) with a level and a progress bar, Hobbies as tags.
 - Footer with `Last updated: date('d M Y, H:i')`.
 
 ## What I learned

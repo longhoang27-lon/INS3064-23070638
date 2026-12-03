@@ -1,7 +1,7 @@
 # INS3064 — Pham Hoang Long (23070638)
 
 - Class: INS306404
-- GitHub: https://github.com/longhoang27-lon/23070638-INS306404-PhamHoangLong
+- GitHub: https://github.com/longhoang27-lon/INS3064-23070638
 - YouTube playlist: TODO (add the playlist URL)
 - Previous repository name: 23070638-INS306404-PhamHoangLong
 

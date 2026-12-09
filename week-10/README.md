@@ -3,7 +3,7 @@
 | Assignment | Folder | Video |
 |---|---|---|
 | Exercise 10 (Connect & Read, Full CRUD, Pagination & Search) | [exercise](exercise) | TODO |
-| Homework 10 — Contact Manager | [homework](homework) | TODO |
+| Homework 10 — Contact Manager | [homework](homework) | [Homework 10 demo](https://youtu.be/fnnUSleiG9s) |
 
 ## Key things I learned
 - Connecting with PDO (`ERRMODE_EXCEPTION`, `FETCH_ASSOC`) and catching `PDOException`.

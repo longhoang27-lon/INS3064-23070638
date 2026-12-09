@@ -37,4 +37,4 @@ A contact manager with full CRUD on MySQL using PDO and prepared statements: lis
 - A second POST for an already deleted contact shows a warning instead of an error page.
 
 ## Demo video
-Video: TODO
+[Homework 10 demo](https://youtu.be/fnnUSleiG9s)

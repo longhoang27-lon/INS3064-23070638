@@ -36,4 +36,4 @@ Every assignment folder has its own `README.md` with the task, files, how to run
 | 09 | Exercise 09 — Error Handling and Debugging | [week-09/exercise](week-09/exercise) | TODO |
 | 09 | Homework 09 — Robust Calculator | [week-09/homework](week-09/homework) | [Homework 09 demo](https://www.youtube.com/watch?v=xbQuouL-LZU) |
 | 10 | Exercise 10 — PHP with MySQL | [week-10/exercise](week-10/exercise) | TODO |
-| 10 | Homework 10 — Contact Manager | [week-10/homework](week-10/homework) | TODO |
+| 10 | Homework 10 — Contact Manager | [week-10/homework](week-10/homework) | [Homework 10 demo](https://youtu.be/fnnUSleiG9s) |

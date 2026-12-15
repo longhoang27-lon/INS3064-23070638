@@ -1,0 +1,125 @@
+/*
+ * Name:       Pham Hoang Long
+ * Student ID: 23070638
+ * Date:       2026-12-03
+ * Task:       Week 10 - Homework 10: Contact Manager - styles
+ *             Navigation, table (zebra rows), forms, buttons, flash messages,
+ *             confirmation box and a simple mobile layout.
+ */
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1e40af;
+    --grey: #6b7280;
+    --red: #dc2626;
+    --bg: #f3f4f6;
+    --border: #e5e7eb;
+    --text: #1f2937;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+a { color: var(--primary); }
+
+/* ---------- Navigation ---------- */
+.navbar {
+    background: var(--primary-dark);
+    color: #fff;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.navbar a { color: #fff; text-decoration: none; }
+.navbar .brand { font-size: 1.25em; font-weight: bold; }
+.nav-links { display: flex; gap: 14px; align-items: center; }
+
+.container { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+.footer { text-align: center; color: var(--grey); font-size: 0.85em; padding: 20px 0 30px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-block;
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--primary);
+    color: #fff !important;
+    text-decoration: none;
+    font-size: 0.95em;
+    cursor: pointer;
+}
+.btn:hover { filter: brightness(0.92); }
+.btn-small { padding: 5px 11px; font-size: 0.85em; }
+.btn-grey { background: var(--grey); }
+.btn-red { background: var(--red); }
+.navbar .btn { background: #fff; color: var(--primary-dark) !important; }
+
+/* ---------- Flash messages ---------- */
+.flash { padding: 12px 16px; border-radius: 6px; margin-bottom: 18px; border: 1px solid; }
+.flash-success { background: #dcfce7; border-color: #16a34a; color: #166534; }
+.flash-error   { background: #fee2e2; border-color: var(--red); color: #991b1b; }
+.flash-warning { background: #fef9c3; border-color: #ca8a04; color: #854d0e; }
+
+/* ---------- List page ---------- */
+.page-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; }
+.page-head h1 { margin: 0; }
+.total { margin: 0; color: var(--grey); }
+.search-form { display: flex; gap: 8px; margin: 16px 0; flex-wrap: wrap; }
+.search-form input[type=search] { flex: 1; min-width: 200px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 6px; }
+.muted { color: var(--grey); font-size: 0.9em; }
+.empty { background: #fff; padding: 24px; border-radius: 8px; text-align: center; }
+
+.table-wrap { overflow-x: auto; }
+table.contacts { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; }
+table.contacts th, table.contacts td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+table.contacts th { background: var(--primary); color: #fff; white-space: nowrap; }
+table.contacts th a { color: #fff; text-decoration: none; }
+table.contacts tbody tr:nth-child(even) { background: #f9fafb; }  /* zebra striping */
+table.contacts tbody tr:hover { background: #eff6ff; }
+.actions { white-space: nowrap; }
+
+.tag { padding: 2px 10px; border-radius: 12px; font-size: 0.85em; background: #e5e7eb; }
+.tag-family  { background: #fde68a; }
+.tag-friends { background: #bbf7d0; }
+.tag-work    { background: #bfdbfe; }
+.tag-other   { background: #e9d5ff; }
+
+/* ---------- Forms ---------- */
+.card { background: #fff; border-radius: 10px; padding: 24px 28px; max-width: 620px; margin: 0 auto; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); }
+.card h1 { margin-top: 0; }
+.field { margin-bottom: 14px; }
+.field label { display: block; font-weight: 600; margin-bottom: 4px; }
+.field input, .field select, .field textarea {
+    width: 100%; padding: 9px 11px; border: 1px solid #d1d5db; border-radius: 6px; font: inherit;
+}
+.field input.invalid { border-color: var(--red); background: #fef2f2; }
+.required { color: var(--red); }
+.error-text { color: var(--red); font-size: 0.85em; margin-top: 3px; }
+.form-actions { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+
+/* ---------- Delete confirmation ---------- */
+.confirm-box { border-top: 5px solid var(--red); }
+.warning-text { font-weight: 600; color: var(--red); }
+table.details { width: 100%; border-collapse: collapse; margin: 10px 0; }
+table.details th, table.details td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+table.details th { width: 30%; color: var(--grey); }
+
+/* ---------- Small screens: each row becomes a card ---------- */
+@media (max-width: 640px) {
+    table.contacts thead { display: none; }
+    table.contacts tr { display: block; border-bottom: 2px solid var(--border); }
+    table.contacts td { display: flex; justify-content: space-between; gap: 10px; border: 0; }
+    table.contacts td::before { content: attr(data-label); font-weight: 600; color: var(--grey); }
+    .card { padding: 18px; }
+}

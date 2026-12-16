@@ -38,4 +38,4 @@ Every assignment folder has its own `README.md` with the task, files, how to run
 | 10 | Exercise 10 — PHP with MySQL | [week-10/exercise](week-10/exercise) | TODO |
 | 10 | Homework 10 — Contact Manager | [week-10/homework](week-10/homework) | [Homework 10 demo](https://youtu.be/fnnUSleiG9s) |
 | 11 | Exercise 11 — OOP and MVC | [week-11/exercise](week-11/exercise) | TODO |
-| 11 | Homework 11 — OOP MVC Contact Manager | [week-11/homework](week-11/homework) | TODO |
+| 11 | Homework 11 — OOP MVC Contact Manager | [week-11/homework](week-11/homework) | [Homework 11 demo](https://youtu.be/UPk1jlXFIWE) |

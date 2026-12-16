@@ -44,4 +44,4 @@ Refactor the Homework 10 contact manager into an object-oriented MVC application
 List, search, sort, add (valid, invalid, duplicate email), edit, update, delete (GET shows confirmation, POST deletes), wrong id (404), unknown route (404).
 
 ## Demo video
-Video: TODO
+[Homework 11 demo](https://youtu.be/UPk1jlXFIWE)

@@ -2,6 +2,7 @@
 
 | Assignment | Folder | Video |
 |---|---|---|
+| Exercise 13 (login, remember me, role-based access) | [exercise](exercise) | TODO |
 | Homework 13 — Login for the Product Management System | [homework](homework) | TODO |
 
 ## Key things I learned

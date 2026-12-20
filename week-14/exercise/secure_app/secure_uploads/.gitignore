@@ -1,0 +1,4 @@
+# Uploaded files are user data: keep only the folder protection
+*
+!.gitignore
+!.htaccess

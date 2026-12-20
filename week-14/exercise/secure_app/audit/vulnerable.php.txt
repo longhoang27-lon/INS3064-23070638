@@ -1,0 +1,79 @@
+<?php
+// vulnerable.php — FIND AND FIX ALL SECURITY ISSUES
+
+// ISSUE 1: No session_start(), no CSRF protection
+
+$db = new mysqli('localhost', 'root', '', 'secure_app');
+
+// ISSUE 2: Error messages expose sensitive information
+if ($db->connect_error) {
+    die('Connection failed: ' . $db->connect_error);
+}
+
+// ===== SEARCH FEATURE =====
+if (isset($_GET['q'])) {
+    $query = $_GET['q'];
+
+    // ISSUE 3: SQL Injection
+    $result = $db->query("SELECT * FROM users WHERE username LIKE '%" . $query . "%'");
+
+    echo '<h2>Search Results for: ' . $query . '</h2>';
+
+    while ($row = $result->fetch_assoc()) {
+        // ISSUE 4: XSS — output not escaped
+        echo '<div class="user">';
+        echo '  <strong>' . $row['username'] . '</strong>';
+        echo '  <p>' . $row['email'] . '</p>';
+        echo '</div>';
+    }
+}
+
+// ===== LOGIN FEATURE =====
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
+    $username = $_POST['username'];
+    $password = $_POST['password'];
+
+    // ISSUE 5: SQL Injection in login
+    $result = $db->query("SELECT * FROM users WHERE username = '" . $username . "' AND password = '" . $password . "'");
+
+    // ISSUE 6: Passwords stored/compared in plaintext
+    if ($result->num_rows > 0) {
+        $user = $result->fetch_assoc();
+        $_SESSION['user_id'] = $user['id'];
+        // ISSUE 7: Session fixation — no session_regenerate_id()
+        echo 'Welcome, ' . $user['username'] . '!';
+    } else {
+        // ISSUE 8: Reveals that the username exists (information disclosure)
+        echo 'Wrong password for user: ' . $username;
+    }
+}
+
+// ===== PROFILE UPDATE =====
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_bio'])) {
+    $bio = $_POST['bio'];
+    $userId = $_SESSION['user_id'];
+
+    // ISSUE 9: SQL Injection in UPDATE
+    $db->query("UPDATE users SET bio = '" . $bio . "' WHERE id = " . $userId);
+
+    // ISSUE 10: No CSRF protection on the update form
+    echo 'Bio updated! You wrote: ' . $bio;
+    // ISSUE 11: XSS in confirmation message
+}
+
+// ===== FILE UPLOAD =====
+if (isset($_FILES['avatar'])) {
+    $filename = $_FILES['avatar']['name'];
+
+    // ISSUE 12: No MIME type validation — uses original filename
+    // ISSUE 13: No file size limit
+    // ISSUE 14: Stores in web root — directly accessible
+    move_uploaded_file($_FILES['avatar']['tmp_name'], 'uploads/' . $filename);
+
+    echo 'Avatar uploaded: ' . $filename;
+    // ISSUE 15: XSS — filename not escaped
+}
+
+// ISSUE 16: Using mysqli without prepared statements throughout
+// ISSUE 17: No Content-Security-Policy or security headers
+?>

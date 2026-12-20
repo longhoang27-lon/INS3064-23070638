@@ -2,6 +2,7 @@
 
 | Assignment | Folder | Video |
 |---|---|---|
+| Exercise 14 (secure login, secure upload, security audit) | [exercise](exercise) | TODO |
 | Homework 14 — Security audit of the Product Management System | [homework](homework) | TODO |
 
 ## Key things I learned

@@ -3,7 +3,7 @@
 | Assignment | Folder | Video |
 |---|---|---|
 | Exercise 13 (login, remember me, role-based access) | [exercise](exercise) | TODO |
-| Homework 13 — Login for the Product Management System | [homework](homework) | TODO |
+| Homework 13 — Login for the Product Management System | [homework](homework) | [Homework 13 demo](https://youtu.be/YIQPaJgxYak) |
 
 ## Key things I learned
 - Passwords are stored with `password_hash()` and checked with `password_verify()`, never with MD5 or SHA1.

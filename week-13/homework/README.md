@@ -48,4 +48,4 @@ Extend the Homework 12 product app with registration, login, sessions, a "Rememb
 Guest → protected URL redirects to login; register (invalid, duplicate, valid); login (wrong, by username, by email); the session id changes on login; login/register redirect when logged in; profile email change (duplicate, valid); change password (wrong current, short, mismatch, valid); logout via GET ignored, via POST works; remember-me cookie flags, hash in DB, auto-login with only the cookie, token rotation, fake token rejected, token cleared on logout; same session from another user agent is refused.
 
 ## Demo video
-Video: TODO
+[Homework 13 demo](https://youtu.be/YIQPaJgxYak)

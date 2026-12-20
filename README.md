@@ -42,4 +42,4 @@ Every assignment folder has its own `README.md` with the task, files, how to run
 | 12 | Exercise 12 — Web Application Development | [week-12/exercise](week-12/exercise) | TODO |
 | 12 | Homework 12 — Product Management System | [week-12/homework](week-12/homework) | TODO |
 | 13 | Exercise 13 — Cookies and Sessions | [week-13/exercise](week-13/exercise) | TODO |
-| 13 | Homework 13 — Login for the Product Management System | [week-13/homework](week-13/homework) | TODO |
+| 13 | Homework 13 — Login for the Product Management System | [week-13/homework](week-13/homework) | [Homework 13 demo](https://youtu.be/YIQPaJgxYak) |

@@ -3,7 +3,7 @@
 | Assignment | Folder | Video |
 |---|---|---|
 | Exercise 12 (Product Manager CRUD, image upload, dashboard) | [exercise](exercise) | TODO |
-| Homework 12 — Product Management System | [homework](homework) | TODO |
+| Homework 12 — Product Management System | [homework](homework) | [Homework 12 demo](https://youtu.be/cAN3bF3LlPI) |
 
 ## Key things I learned
 - Foreign keys with `ON DELETE SET NULL` keep data consistent when a parent row is deleted.

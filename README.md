@@ -40,7 +40,7 @@ Every assignment folder has its own `README.md` with the task, files, how to run
 | 11 | Exercise 11 — OOP and MVC | [week-11/exercise](week-11/exercise) | TODO |
 | 11 | Homework 11 — OOP MVC Contact Manager | [week-11/homework](week-11/homework) | [Homework 11 demo](https://youtu.be/UPk1jlXFIWE) |
 | 12 | Exercise 12 — Web Application Development | [week-12/exercise](week-12/exercise) | TODO |
-| 12 | Homework 12 — Product Management System | [week-12/homework](week-12/homework) | TODO |
+| 12 | Homework 12 — Product Management System | [week-12/homework](week-12/homework) | [Homework 12 demo](https://youtu.be/cAN3bF3LlPI) |
 | 13 | Exercise 13 — Cookies and Sessions | [week-13/exercise](week-13/exercise) | [Exercise 13 demo](https://youtu.be/X7D9pNyimjE) |
 | 13 | Homework 13 — Login for the Product Management System | [week-13/homework](week-13/homework) | [Homework 13 demo](https://youtu.be/YIQPaJgxYak) |
 | 14 | Exercise 14 — Security Methods | [week-14/exercise](week-14/exercise) | TODO |

@@ -48,4 +48,4 @@ A small MVC web app with categories and products: full CRUD for both, a category
 - A browser cannot keep a chosen file after a validation error, so the message asks the user to choose the image again.
 
 ## Demo video
-Video: TODO
+[Homework 12 demo](https://youtu.be/cAN3bF3LlPI)

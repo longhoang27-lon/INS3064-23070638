@@ -1,0 +1,5 @@
+# Homework 14: uploads are images only. Even if a script got in, it must never run.
+<FilesMatch "\.(php\d?|phtml|phar|pl|py|cgi|sh)$">
+    Require all denied
+</FilesMatch>
+Options -ExecCGI -Indexes

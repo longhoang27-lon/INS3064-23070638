@@ -1,0 +1,4 @@
+# Never run scripts from the uploads folder
+<FilesMatch "\.(php|phtml|phar)$">
+    Require all denied
+</FilesMatch>

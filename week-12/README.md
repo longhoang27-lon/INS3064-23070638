@@ -2,6 +2,7 @@
 
 | Assignment | Folder | Video |
 |---|---|---|
+| Exercise 12 (Product Manager CRUD, image upload, dashboard) | [exercise](exercise) | TODO |
 | Homework 12 — Product Management System | [homework](homework) | TODO |
 
 ## Key things I learned

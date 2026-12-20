@@ -37,4 +37,4 @@ Build a register/login system with sessions and a protected dashboard (A), add a
 - An admin could remove their own admin role and lock everyone out, so changing your own role is blocked.
 
 ## Demo video
-Video: TODO
+Video: [Exercise 13 demo](https://youtu.be/X7D9pNyimjE)

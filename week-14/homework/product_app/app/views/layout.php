@@ -50,7 +50,7 @@
     </main>
 
     <footer class="footer">
-        INS3064 &middot; Homework 13 (Product Management + Login) &middot; Pham Hoang Long (23070638)
+        INS3064 &middot; Homework 14 (Secured Product Management) &middot; Pham Hoang Long (23070638)
     </footer>
 </body>
 </html>

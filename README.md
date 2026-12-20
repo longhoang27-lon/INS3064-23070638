@@ -45,4 +45,5 @@ Every assignment folder has its own `README.md` with the task, files, how to run
 | 13 | Homework 13 — Login for the Product Management System | [week-13/homework](week-13/homework) | [Homework 13 demo](https://youtu.be/YIQPaJgxYak) |
 | 14 | Exercise 14 — Security Methods | [week-14/exercise](week-14/exercise) | TODO |
 | 14 | Homework 14 — Security Audit | [week-14/homework](week-14/homework) | TODO |
+| 15 | Exercise 15 — jQuery and AJAX | [week-15/exercise](week-15/exercise) | TODO |
 | 15 | Homework 15 — jQuery and AJAX | [week-15/homework](week-15/homework) | TODO |

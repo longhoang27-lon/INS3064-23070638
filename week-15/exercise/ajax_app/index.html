@@ -1,0 +1,262 @@
+<!--
+  Name:       Pham Hoang Long
+  Student ID: 23070638
+  Date:       2026-12-20
+  Task:       Week 15 - Exercise 15 (B + C) - AJAX product list with live search
+              B: list / add / delete with $.ajax() and JSON (api.php)
+              C: live search with a 300 ms debounce, highlighted matches (search.php)
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJAX Product List</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+            integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+            crossorigin="anonymous"></script>
+</head>
+<body>
+
+<h1>🛒 AJAX Product Manager</h1>
+
+<!-- Add Product Form -->
+<div class="add-form">
+    <h2>Add Product</h2>
+    <form id="add-product-form" novalidate>
+        <input type="text" id="product-name" placeholder="Product name" maxlength="100" required>
+        <input type="number" id="product-price" placeholder="Price" step="0.01" min="0.01" required>
+        <input type="number" id="product-stock" placeholder="Stock" min="0" required>
+        <button type="submit" id="add-button">Add Product</button>
+    </form>
+    <div id="form-message"></div>
+</div>
+
+<!-- Live search (Exercise C) -->
+<div class="search-box">
+    <input type="text" id="search-input" placeholder="🔍 Search products..." autocomplete="off">
+    <span id="search-indicator"></span>
+</div>
+<div id="search-results-info"></div>
+
+<!-- Product List -->
+<div class="product-list">
+    <h2>Products <span id="product-count"></span></h2>
+    <div id="loading">⏳ Loading products...</div>
+    <div id="products-container"></div>
+</div>
+
+<script>
+$(document).ready(function () {
+
+    // ---------- Helpers ----------
+
+    // Escape HTML to prevent XSS (product names come from users)
+    function escapeHtml(text) {
+        var div = document.createElement('div');
+        div.appendChild(document.createTextNode(String(text)));
+        return div.innerHTML;
+    }
+
+    // Escape regex special characters, so "c++" or "(" do not break the RegExp
+    function escapeRegex(string) {
+        return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    // Escape FIRST, then wrap the matches in <mark> (the user's text never becomes HTML)
+    function highlightMatch(text, query) {
+        var escaped = escapeHtml(text);
+        if (!query) {
+            return escaped;
+        }
+        var regex = new RegExp('(' + escapeRegex(escapeHtml(query)) + ')', 'gi');
+        return escaped.replace(regex, '<mark>$1</mark>');
+    }
+
+    function debounce(func, delay) {
+        var timer;
+        return function () {
+            var context = this;
+            var args = arguments;
+            clearTimeout(timer);              // a new key cancels the waiting call
+            timer = setTimeout(function () {
+                func.apply(context, args);    // runs only after 300 ms of silence
+            }, delay);
+        };
+    }
+
+    function showMessage(type, html) {
+        $('#form-message').html('<p class="' + type + '">' + html + '</p>');
+    }
+
+    // ---------- Exercise B: render the products as cards ----------
+    function renderProducts(products, query) {
+        $('#product-count').text('(' + products.length + ')');
+
+        if (products.length === 0) {
+            $('#products-container').html(query
+                ? '<p class="empty">📭 No products found matching "' + escapeHtml(query) + '".</p>'
+                : '<p class="empty">No products yet.</p>');
+            return;
+        }
+
+        var html = '';
+        $.each(products, function (i, product) {
+            html += '<div class="product-card" data-id="' + Number(product.id) + '">';
+            html += '  <h3>' + highlightMatch(product.name, query) + '</h3>';
+            html += '  <p>Price: $' + parseFloat(product.price).toFixed(2) + '</p>';
+            html += '  <p>Stock: ' + Number(product.stock) + '</p>';
+            html += '  <button class="btn-delete" data-id="' + Number(product.id) + '" data-name="' + escapeHtml(product.name) + '">🗑️ Delete</button>';
+            html += '</div>';
+        });
+        $('#products-container').html(html);
+    }
+
+    // ---------- Exercise B: load all products ----------
+    function loadProducts() {
+        $('#loading').show();
+        $.ajax({
+            url: 'api.php?action=list',
+            method: 'GET',
+            dataType: 'json'
+        })
+            .done(function (response) {
+                if (response.success) {
+                    $('#search-results-info').text('');
+                    renderProducts(response.products, '');
+                }
+            })
+            .fail(function () {
+                $('#products-container').html('<p class="error">Failed to load products. Please refresh the page.</p>');
+            })
+            .always(function () {
+                $('#loading').hide(); // hidden after success AND error
+            });
+    }
+
+    // Refresh whatever is on screen: the search results or the full list
+    function refresh() {
+        var query = $.trim($('#search-input').val());
+        if (query === '') {
+            loadProducts();
+        } else {
+            performSearch(query);
+        }
+    }
+
+    // ---------- Exercise B: add a product ----------
+    $('#add-product-form').on('submit', function (e) {
+        e.preventDefault(); // no page reload
+
+        var data = {
+            action: 'add',
+            name:   $.trim($('#product-name').val()),
+            price:  $('#product-price').val(),
+            stock:  $('#product-stock').val()
+        };
+        var $button = $('#add-button').prop('disabled', true);
+
+        $.ajax({
+            url: 'api.php?action=add',
+            method: 'POST',
+            data: data,
+            dataType: 'json'
+        })
+            .done(function (response) {
+                showMessage('success', '✅ Product added!');
+                $('#add-product-form')[0].reset();
+                refresh();
+            })
+            .fail(function (xhr) {
+                var json = xhr.responseJSON;
+                if (json && json.errors) {
+                    // Validation errors from PHP (each one escaped)
+                    showMessage('error', '❌ ' + $.map(json.errors, escapeHtml).join(', '));
+                } else {
+                    showMessage('error', '❌ Could not reach the server. Please try again.');
+                }
+            })
+            .always(function () {
+                $button.prop('disabled', false);
+            });
+    });
+
+    // ---------- Exercise B: delete (event delegation: the buttons are created later) ----------
+    $(document).on('click', '.btn-delete', function () {
+        var id   = $(this).data('id');
+        var name = $(this).data('name');
+        if (!confirm('Delete "' + name + '"? This cannot be undone.')) {
+            return;
+        }
+
+        $.ajax({
+            url: 'api.php?action=delete',
+            method: 'POST',
+            data: { action: 'delete', id: id },
+            dataType: 'json'
+        })
+            .done(function () {
+                refresh();
+            })
+            .fail(function (xhr) {
+                var json = xhr.responseJSON;
+                alert('Error: ' + (json && json.error ? json.error : 'Could not delete the product.'));
+                refresh();
+            });
+    });
+
+    // ---------- Exercise C: live search ----------
+    var searchRequest = null;
+
+    function performSearch(query) {
+        if (searchRequest) {
+            searchRequest.abort(); // never two searches at the same time
+        }
+        $('#search-indicator').text('⏳ Searching...');
+
+        searchRequest = $.ajax({
+            url: 'search.php',
+            method: 'GET',
+            data: { q: query },
+            dataType: 'json'
+        })
+            .done(function (response) {
+                if (response.success) {
+                    $('#search-results-info').text(
+                        'Showing ' + response.count + ' of ' + response.total +
+                        ' products for "' + response.query + '"'   // .text() escapes it
+                    );
+                    renderProducts(response.products, response.query); // query -> <mark> highlight
+                }
+            })
+            .fail(function (xhr, status) {
+                if (status !== 'abort') {
+                    $('#products-container').html('<p class="error">Search failed.</p>');
+                }
+            })
+            .always(function () {
+                searchRequest = null;
+                $('#search-indicator').text('');
+            });
+    }
+
+    var debouncedSearch = debounce(function () {
+        var query = $.trim($('#search-input').val());
+        if (query.length === 0) {
+            if (searchRequest) { searchRequest.abort(); }
+            loadProducts(); // empty search: show all products
+        } else {
+            performSearch(query);
+        }
+    }, 300);
+
+    $('#search-input').on('keyup', debouncedSearch);
+
+    // Start: load the products
+    loadProducts();
+});
+</script>
+
+</body>
+</html>

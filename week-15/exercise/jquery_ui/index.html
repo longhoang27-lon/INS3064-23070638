@@ -1,0 +1,175 @@
+<!--
+  Name:       Pham Hoang Long
+  Student ID: 23070638
+  Date:       2026-12-20
+  Task:       Week 15 - Exercise 15 (A) - accordion, tabs and modal with jQuery
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Interactive UI</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+            integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+            crossorigin="anonymous"></script>
+</head>
+<body>
+
+<h1>🎯 jQuery Interactive UI</h1>
+
+<!-- ==================== ACCORDION ==================== -->
+<section>
+    <h2>Accordion Menu</h2>
+    <div class="accordion">
+        <div class="accordion-item">
+            <div class="accordion-header">📘 PHP Basics</div>
+            <div class="accordion-content">
+                <p>PHP is a server-side scripting language designed for web development.
+                   Variables start with $, and code is enclosed in &lt;?php ?&gt; tags.</p>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <div class="accordion-header">🗄️ MySQL</div>
+            <div class="accordion-content">
+                <p>MySQL is a relational database management system. Use PDO with
+                   prepared statements to connect PHP to MySQL safely.</p>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <div class="accordion-header">🍪 Sessions</div>
+            <div class="accordion-content">
+                <p>Sessions store user data on the server. Call session_start() at the
+                   top of every page that uses $_SESSION.</p>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <div class="accordion-header">⚡ jQuery</div>
+            <div class="accordion-content">
+                <p>jQuery simplifies DOM manipulation, event handling, and AJAX requests.
+                   Use $(selector) to select elements and .on() for events.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== TABS ==================== -->
+<section>
+    <h2>Tab Navigation</h2>
+    <div class="tabs">
+        <div class="tab-bar">
+            <button class="tab-btn active" data-tab="overview">Overview</button>
+            <button class="tab-btn" data-tab="features">Features</button>
+            <button class="tab-btn" data-tab="contact">Contact</button>
+        </div>
+        <div class="tab-panels">
+            <div class="tab-panel active" id="overview">
+                <h3>Overview</h3>
+                <p>This page shows three UI components built with jQuery: an accordion,
+                   tabs and a modal. Nothing reloads the page.</p>
+            </div>
+            <div class="tab-panel" id="features">
+                <h3>Features</h3>
+                <ul>
+                    <li>Accordion: only one panel open at a time (slideUp / slideToggle)</li>
+                    <li>Tabs: buttons linked to panels with the data-tab attribute</li>
+                    <li>Modal: closes with the X button, the OK button, the overlay or Escape</li>
+                </ul>
+            </div>
+            <div class="tab-panel" id="contact">
+                <h3>Contact</h3>
+                <p>Pham Hoang Long · Student ID 23070638 · INS3064, VNU International School</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== MODAL ==================== -->
+<section>
+    <h2>Modal Popup</h2>
+    <button id="open-modal" class="btn btn-primary">Open Modal</button>
+
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-header">
+                <h3 id="modal-title">🎉 Modal Title</h3>
+                <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>This is a modal popup built with jQuery. It can be closed by
+                   clicking the X button, the overlay, or pressing Escape.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="modal-ok">OK, Got it!</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+$(document).ready(function () {
+
+    // ==================== ACCORDION ====================
+    $('.accordion-header').on('click', function () {
+        var $header  = $(this);
+        var $content = $header.next('.accordion-content'); // the panel in the same item
+
+        // 1. Close all OTHER panels and remove their 'active' class
+        $('.accordion-content').not($content).slideUp(250);
+        $('.accordion-header').not($header).removeClass('active');
+
+        // 2. Open / close the clicked one, 3. toggle its 'active' class
+        $content.slideToggle(250);
+        $header.toggleClass('active');
+    });
+
+    // ==================== TABS ====================
+    $('.tab-btn').on('click', function () {
+        var tab = $(this).data('tab');          // 1. "overview", "features" or "contact"
+
+        $('.tab-btn').removeClass('active');    // 2.
+        $(this).addClass('active');             // 3.
+
+        $('.tab-panel').removeClass('active').hide();   // 4. hide all panels
+        $('#' + tab).addClass('active').fadeIn(200);    // 5. show the matching panel
+    });
+
+    // On load: the first tab is shown (it already has the 'active' class)
+    $('.tab-panel').not('.active').hide();
+
+    // ==================== MODAL ====================
+    var $overlay = $('#modal-overlay');
+
+    function openModal() {
+        $overlay.fadeIn(200);
+        $('#modal-ok').trigger('focus');
+    }
+
+    function closeModal() {
+        $overlay.fadeOut(200);
+    }
+
+    $('#open-modal').on('click', openModal);
+    $('#modal-close, #modal-ok').on('click', closeModal);
+
+    // Click on the dark overlay, but NOT inside the white box
+    $overlay.on('click', function (event) {
+        if (event.target === this) {
+            closeModal();
+        }
+    });
+
+    // Escape key
+    $(document).on('keydown', function (event) {
+        if (event.key === 'Escape' && $overlay.is(':visible')) {
+            closeModal();
+        }
+    });
+
+});
+</script>
+
+</body>
+</html>

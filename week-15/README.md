@@ -2,6 +2,7 @@
 
 | Assignment | Folder | Video |
 |---|---|---|
+| Exercise 15 (jQuery UI, AJAX product list, live search) | [exercise](exercise) | TODO |
 | Homework 15 — AJAX Product Management System | [homework](homework) | TODO |
 
 ## Key things I learned

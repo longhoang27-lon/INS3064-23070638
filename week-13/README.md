@@ -1,0 +1,10 @@
+# Week 13 — Cookies and Sessions
+
+| Assignment | Folder | Video |
+|---|---|---|
+| Homework 13 — Login for the Product Management System | [homework](homework) | TODO |
+
+## Key things I learned
+- Passwords are stored with `password_hash()` and checked with `password_verify()`, never with MD5 or SHA1.
+- `session_regenerate_id(true)` on login, plus safe session cookie flags, protects the session.
+- A remember-me cookie holds a random token; only its SHA-256 hash is stored in the database and it is cleared on logout.
